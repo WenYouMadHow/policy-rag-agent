@@ -1,0 +1,17 @@
+.neon
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Secrets — never commit
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Local eval artifacts (regenerate with eval commands)
+data/eval/answers_report.jsonl
+data/eval/answers_last_run.txt

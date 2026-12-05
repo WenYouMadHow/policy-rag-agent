@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Policy Assistant · Northwind Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M4 6h16v2H4V6zm0 5h10v2H4v-2zm0 5h14v2H4v-2z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+          <div>
+            <h1>Policy Assistant</h1>
+            <p class="subtitle">Answers from indexed HR, finance, and IT policies</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="pill" id="model-pill" title="Gemini model">…</span>
+          <button type="button" class="btn btn-ghost" id="new-chat">New conversation</button>
+        </div>
+      </header>
+
+      <main class="chat-panel" id="chat-panel" aria-live="polite">
+        <section class="welcome" id="welcome">
+          <h2>How can I help?</h2>
+          <p>Ask about leave, expenses, travel, remote work, security, and more. Replies include policy citations.</p>
+          <div class="suggestions" id="suggestions">
+            <button type="button" class="chip" data-q="How many sick days do I get in 2026?">
+              Sick leave entitlement
+            </button>
+            <button type="button" class="chip" data-q="What hotel rate and meal allowance apply to Berlin?">
+              Berlin travel rates
+            </button>
+            <button type="button" class="chip" data-q="What is the minimum password length?">
+              Password policy
+            </button>
+          </div>
+        </section>
+        <div class="messages" id="messages" hidden></div>
+      </main>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="composer">
+          <label class="sr-only" for="question">Your question</label>
+          <textarea
+            id="question"
+            name="question"
+            rows="1"
+            placeholder="Ask a policy question…"
+            autocomplete="off"
+            maxlength="4000"
+          ></textarea>
+          <button type="submit" class="btn btn-primary" id="send" aria-label="Send">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3.4 20.6 21 12 3.4 3.4v6.8L15.2 12 3.4 13.8v6.8z" fill="currentColor" />
+            </svg>
+          </button>
+        </form>
+        <p class="composer-hint">Responses are generated from retrieved policy excerpts, not general knowledge.</p>
+      </footer>
+    </div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

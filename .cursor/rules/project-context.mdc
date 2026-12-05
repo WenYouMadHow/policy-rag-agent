@@ -1,0 +1,17 @@
+---
+description: Core context and constraints for the policy RAG agent project
+alwaysApply: true
+---
+
+# Policy RAG Agent
+
+Read `PLAN.md` at the project root before planning or building. It holds the
+decided stack, open decisions, and build order.
+
+- Free tier or open source only. AWS free tier is fine for deployment.
+- LLM calls use the Gemini API. Embeddings and reranking run locally on the RTX 4060 (recommended: bge-m3 and bge-reranker-v2-m3).
+- Neon free tier Postgres holds chunks (pgvector + full-text) and chat history. Langfuse free tier handles observability.
+- Eval pipeline: SQS + Lambda judge worker, traces stored in RDS Postgres, DLQs on every queue.
+- Pooled connection `app.db.connect()` for queries; `connect_direct()` for migrations and DDL.
+- Never print or log connection strings or API keys.
+- Do not re-ask decisions already recorded in `PLAN.md`. Update `PLAN.md` when a decision changes.
